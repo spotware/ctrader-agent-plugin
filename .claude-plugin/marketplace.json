@@ -15,12 +15,17 @@
       "source": "./",
       "description": "The MCP server connects your AI agent to cTrader, exposing account and market data as tools the agent can call on demand.",
       "homepage": "https://ctrader.com/",
-      "license": "Proprietary",
+      "license": "LicenseRef-Spotware-EULA",
       "keywords": [
         "ctrader",
         "account-data",
         "market-data",
-        "analytics"
+        "analytics",
+        "trading",
+        "forex",
+        "fx",
+        "cfd",
+        "candles"
       ],
       "category": "productivity"
     }

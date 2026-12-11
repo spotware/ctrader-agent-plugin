@@ -69,8 +69,11 @@ body:
       description: Which agent were you using?
       multiple: true
       options:
+        - Antigravity
+        - ChatGPT
         - Claude Code
         - Grok Build
+        - Codex
         - Gemini CLI
         - GitHub Copilot CLI
         - Kiro
@@ -83,6 +86,8 @@ body:
     attributes:
       label: Plugin Installation Method
       options:
+        - agy plugin install
+        - Plugin directory in ChatGPT or Codex
         - claude plugin install (Claude Code marketplace)
         - gemini extensions install
         - copilot plugin install

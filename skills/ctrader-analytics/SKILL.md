@@ -22,9 +22,10 @@ For initial connection, select read-only access (`data`) and inspect the exposed
 | Current bid/ask, spreads, symbol lookup, historical candles | `get_spot_prices`, `get_trendbars`, and `get_symbols` when needed; [market data](references/market-data.md) |
 | Executions, closed positions, order history, realised results | `get_deals`, `get_order_history`, `get_position_details`; [history](references/history.md) |
 | Find an order using a supplied client identifier | `get_order_by_client_order_id`; [account data](references/account-data.md) |
-| A new-order form with parameters chosen by the user | `create_order_link`; [cTrader action links](references/order-links.md) |
+| A new-order form with parameters chosen by the user | `get_symbols` for the symbol's row unless the session holds it, then `create_order_link`; [cTrader action links](references/order-links.md) |
 | Close a position or change its SL/TP in cTrader | `get_positions`, then `close_position_link`; [cTrader action links](references/order-links.md) |
 | Cancel or change a pending order in cTrader | `get_pending_orders`, then `cancel_order_link`; [cTrader action links](references/order-links.md) |
+| Which account is connected, and whether it is demo or live | `get_session_status`; [account data](references/account-data.md) |
 | Diagnose an uncertain connection failure | `get_session_status` when available; error handling below |
 
 Read only the reference needed for the request. Fetch account data only when it is needed; a quote request does not need the user's balance or trade history. Do not automatically download the entire symbol catalogue or account history at session start. Session diagnostics are conditional, not a prerequisite for each request. `get_version` reports the gateway build; it does not establish the MCP tool schema or deployment revision.
@@ -35,7 +36,7 @@ The remote data tools do not provide bank transfers, cTrader Desktop chart editi
 
 - Quotes and candle OHLC values from `get_spot_prices` and `get_trendbars` use a fixed scale: **display price = raw value / 100000**, including JPY pairs, metals and crypto. Symbol precision does not change this denominator.
 - Entry, execution, closing and protection prices on positions, orders and deals are already display prices. Do not divide them again.
-- Monetary values use **amount = raw value / 10^moneyDigits**. Prefer the `moneyDigits` beside the values being interpreted; otherwise obtain it from `get_balance` for the same account. Resolve `depositAssetId` through `get_assets` before naming the account currency.
+- Monetary values use **amount = raw value / 10^moneyDigits**. Prefer the `moneyDigits` beside the values being interpreted; otherwise obtain it from `get_balance` for the same account. Resolve `depositAssetId` through `get_assets` before naming the account currency, taking the row by its `assetId` as [account data](references/account-data.md) describes.
 - Trade volume is **base-asset units = raw volume / 100**. Candle volume is a tick count and must not be scaled this way. Converting a position to lots additionally requires the broker's contract size; `get_symbols` does not currently provide it. Report base units when contract size is unknown.
 - Missing data is not zero. Do not fill absent quotes, charges, protections, dates or realised profit fields with invented values.
 

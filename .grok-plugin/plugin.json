@@ -1,6 +1,6 @@
 {
   "name": "ctrader",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "The MCP server connects your AI agent to cTrader, exposing account and market data as tools the agent can call on demand.",
   "author": {
     "name": "Spotware Systems Ltd",
@@ -8,12 +8,17 @@
   },
   "homepage": "https://ctrader.com/",
   "repository": "https://github.com/spotware/ctrader-agent-plugin",
-  "license": "Proprietary",
+  "license": "LicenseRef-Spotware-EULA",
   "keywords": [
     "ctrader",
     "account-data",
     "market-data",
-    "analytics"
+    "analytics",
+    "trading",
+    "forex",
+    "fx",
+    "cfd",
+    "candles"
   ],
   "logo": "assets/ctrader-logo.png"
 }

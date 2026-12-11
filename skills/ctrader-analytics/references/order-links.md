@@ -6,7 +6,7 @@ Use the link tools exposed by the current connection. They return a URL for the 
 
 `create_order_link` builds a URL to a prefilled new-order form in cTrader Web or Mobile. It does not place an order. Use it for a new order with parameters chosen by the user. To close or change an existing position or order, use the corresponding link workflow below. An opposite-side new order can open a second position on a hedging account; do not use it as a substitute for closing.
 
-Pass exactly one verified symbol name or ID. Follow the current schema: `orderType` uses lowercase `market`, `limit`, `stop` or `stop-limit`, and `direction` uses lowercase `buy` or `sell`. Non-market links require an entry `price`; a market link has no entry price.
+Pass exactly one verified symbol name or ID. Before a new-order link, call `get_symbols` for that symbol with `names` or `symbolIds`, unless the session already holds its row, and take the row by `symbolName` or `symbolId`, never by its position in the answer, as [market data](market-data.md) describes. When that row has `enabled` false, say that the symbol is not enabled for trading and build no new-order link for it. Follow the current schema: `orderType` uses lowercase `market`, `limit`, `stop` or `stop-limit`, and `direction` uses lowercase `buy` or `sell`. Non-market links require an entry `price`; a market link has no entry price.
 
 Prices and stop-loss/take-profit values are absolute display prices. Respect the symbol's `digits`. For a pending buy, the stop loss must be below entry and the take profit above it; the inequalities reverse for a sell. Ask about missing user choices rather than inventing them.
 
